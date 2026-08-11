@@ -10,10 +10,47 @@
   --rust-dark: #8c3c22;
   --gold: #c8952e;
   --line: #e4d8c3;
+  --wash: #fbeee1;
   --max-width: 780px;
+  color-scheme: light;
+}
+
+/* Dark theme.
+   This is a long-form reading site, which is exactly the case where somebody
+   reading at night wants the lights down. Every colour above is redefined
+   here and nowhere else, so the two themes cannot drift.
+
+   Two things are not a straight inversion. --rust-dark is the *stronger*
+   rust: on cream that means darker, on a dark page it has to mean lighter,
+   so the two rusts swap which of them is the brighter. And the palette warms
+   rather than greys — the site is paper and ink, and a neutral charcoal would
+   read as a different site with the lamp off. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: #1b1714;
+    --paper: #241f1a;
+    --ink: #ede3d5;
+    --ink-soft: #b6a795;
+    --rust: #d97b52;
+    --rust-dark: #eb9a75;
+    --gold: #d9ac52;
+    --line: #3c352d;
+    --wash: #2c2119;
+    color-scheme: dark;
+  }
 }
 
 * { box-sizing: border-box; }
+
+/* Keyboard focus was invisible, which on a page whose main interactive
+   elements are links makes the whole site unnavigable without a mouse.
+   :focus-visible rather than :focus so a mouse click doesn't ring the link
+   it just activated. The rust reads against cream and against the dark
+   page, because the token moves with the theme. */
+:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
 
 html { scroll-behavior: smooth; }
 
@@ -319,7 +356,7 @@ hr {
 
 /* Disclosure / notice boxes */
 .disclosure-box {
-  background: #fbeee1;
+  background: var(--wash);
   border: 1px solid var(--line);
   border-left: 4px solid var(--gold);
   padding: 1rem 1.25rem;
